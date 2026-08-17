@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contract Platform</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-100 p-8">
+    <div class="max-w-5xl mx-auto bg-white p-6 rounded-lg shadow-md">
+        <div class="flex justify-between items-center mb-6 border-b pb-4">
+            <h1 class="text-2xl font-bold text-blue-900">🏛️ Contract Lifecycle Platform</h1>
+            <span class="bg-green-100 text-green-800 text-xs font-semibold px-3 py-1 rounded-full">System Active</span>
+        </div>
+        
+        <div class="grid grid-cols-3 gap-4 mb-6">
+            <div class="bg-blue-50 p-4 rounded border border-blue-200">
+                <p class="text-xs text-blue-600 font-bold">ACTIVE CONTRACTS</p>
+                <p class="text-2xl font-bold text-blue-900">1,204</p>
+            </div>
+            <div class="bg-yellow-50 p-4 rounded border border-yellow-200">
+                <p class="text-xs text-yellow-600 font-bold">PENDING APPROVAL</p>
+                <p class="text-2xl font-bold text-yellow-900">18</p>
+            </div>
+            <div class="bg-red-50 p-4 rounded border border-red-200">
+                <p class="text-xs text-red-600 font-bold">EXPIRING SOON</p>
+                <p class="text-2xl font-bold text-red-900">7</p>
+            </div>
+        </div>
+
+        <table class="w-full text-left border-collapse border border-gray-200">
+            <thead>
+                <tr class="bg-gray-100 text-gray-700 text-sm">
+                    <th class="p-3 border">Contract Name</th>
+                    <th class="p-3 border">Vendor</th>
+                    <th class="p-3 border">Status</th>
+                </tr>
+            </thead>
+            <tbody class="text-sm">
+                <tr>
+                    <td class="p-3 border font-medium">AWS_Vendor_Agreement.pdf</td>
+                    <td class="p-3 border text-gray-600">Amazon Web Services</td>
+                    <td class="p-3 border text-yellow-600 font-bold">Pending Legal Approval</td>
+                </tr>
+                <tr class="bg-gray-50">
+                    <td class="p-3 border font-medium">Office_Lease_2026.docx</td>
+                    <td class="p-3 border text-gray-600">WeWork Corporate</td>
+                    <td class="p-3 border text-green-600 font-bold">Executed & Active</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</body>
+</html>
