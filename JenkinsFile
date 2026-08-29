@@ -1,0 +1,43 @@
+pipeline {
+    agent any
+
+    stages {
+
+        stage('Checkout') {
+            steps {
+                echo 'Checking out project code...'
+            }
+        }
+
+        stage('Build Docker Images') {
+            steps {
+                echo 'Building Docker images...'
+                sh 'docker compose build'
+            }
+        }
+
+        stage('Start Application') {
+            steps {
+                echo 'Starting application...'
+                sh 'docker compose up -d'
+            }
+        }
+
+        stage('Verify Containers') {
+            steps {
+                echo 'Checking running containers...'
+                sh 'docker compose ps'
+            }
+        }
+    }
+
+    post {
+        success {
+            echo 'SUCCESS: Application deployed using Docker!'
+        }
+
+        failure {
+            echo 'FAILED: Check the Jenkins console output.'
+        }
+    }
+}
