@@ -16,6 +16,15 @@ pipeline {
             }
         }
 
+        stage('Stop Port 8080 Container') {
+            steps {
+                echo 'Freeing port 8080...'
+                sh '''
+                    docker ps -aq --filter "publish=8080" | xargs -r docker rm -f
+                '''
+            }
+        }
+
         stage('Start Application') {
             steps {
                 echo 'Starting application...'
@@ -33,7 +42,7 @@ pipeline {
 
     post {
         success {
-            echo 'SUCCESS: Application deployed using Docker!'
+            echo 'SUCCESS: Git push automatically deployed the application!'
         }
 
         failure {
